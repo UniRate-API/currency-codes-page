@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISO 4217 currency codes: a quick reference with exchange-rate API examples</title>
+<meta name="description" content="Reference table of common ISO 4217 currency codes with a USD rate snapshot, plus curl examples for looking up live exchange rates with the UniRate API.">
+<style>
+body{font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem;color:#1d2433}
+h1{font-size:1.6rem}h2{font-size:1.2rem;margin-top:2rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{border-bottom:1px solid #e3e6ec;padding:.35rem .5rem;text-align:left}
+td.num{text-align:right;font-variant-numeric:tabular-nums}pre{background:#f4f6f9;padding:.8rem;overflow-x:auto;border-radius:6px}
+code{font-family:ui-monospace,Menlo,monospace}footer{margin-top:3rem;font-size:.9rem;color:#5b6477}
+</style>
+</head>
+<body>
+<h1>ISO 4217 currency codes: quick reference</h1>
+<p>ISO 4217 gives every currency a three-letter code. The first two letters are usually the ISO 3166 country code and the third is the first letter of the currency name: <code>USD</code> = US + dollar, <code>JPY</code> = JP + yen. Supranational currencies break the rule (<code>EUR</code>, and the <code>X</code> codes such as <code>XAU</code> for gold and <code>XDR</code> for IMF special drawing rights).</p>
+<p>Below are the codes developers run into most often, with how many units of each one US dollar bought on 2026-12-19. The numbers come from the <a href="https://unirateapi.com">UniRate exchange-rate API</a>; they are a snapshot for orientation, not a live feed.</p>
+
+<h2>Common currency codes (rate = units per 1 USD, 2026-12-19)</h2>
+<table>
+<thead><tr><th>Code</th><th>Currency</th><th>Used in</th><th class="num">Per 1 USD</th></tr></thead>
+<tbody>
+<tr><td><code>AED</code></td><td>UAE dirham</td><td>United Arab Emirates</td><td class="num">3.6730</td></tr>
+<tr><td><code>ARS</code></td><td>Argentine peso</td><td>Argentina</td><td class="num">1648.3560</td></tr>
+<tr><td><code>AUD</code></td><td>Australian dollar</td><td>Australia</td><td class="num">1.5490</td></tr>
+<tr><td><code>BDT</code></td><td>Bangladeshi taka</td><td>Bangladesh</td><td class="num">124.5088</td></tr>
+<tr><td><code>BGN</code></td><td>Bulgarian lev</td><td>Bulgaria</td><td class="num">1.8248</td></tr>
+<tr><td><code>BRL</code></td><td>Brazilian real</td><td>Brazil</td><td class="num">5.6808</td></tr>
+<tr><td><code>CAD</code></td><td>Canadian dollar</td><td>Canada</td><td class="num">1.4438</td></tr>
+<tr><td><code>CHF</code></td><td>Swiss franc</td><td>Switzerland, Liechtenstein</td><td class="num">0.8679</td></tr>
+<tr><td><code>CLP</code></td><td>Chilean peso</td><td>Chile</td><td class="num">1013.1766</td></tr>
+<tr><td><code>CNY</code></td><td>Chinese yuan renminbi</td><td>China</td><td class="num">6.7062</td></tr>
+<tr><td><code>COP</code></td><td>Colombian peso</td><td>Colombia</td><td class="num">3455.8366</td></tr>
+<tr><td><code>CZK</code></td><td>Czech koruna</td><td>Czechia</td><td class="num">22.8823</td></tr>
+<tr><td><code>DKK</code></td><td>Danish krone</td><td>Denmark</td><td class="num">6.9819</td></tr>
+<tr><td><code>EGP</code></td><td>Egyptian pound</td><td>Egypt</td><td class="num">54.1552</td></tr>
+<tr><td><code>EUR</code></td><td>Euro</td><td>Euro area (20 EU states)</td><td class="num">0.9342</td></tr>
+<tr><td><code>GBP</code></td><td>Pound sterling</td><td>United Kingdom</td><td class="num">0.7820</td></tr>
+<tr><td><code>HKD</code></td><td>Hong Kong dollar</td><td>Hong Kong</td><td class="num">7.8376</td></tr>
+<tr><td><code>HUF</code></td><td>Hungarian forint</td><td>Hungary</td><td class="num">341.6934</td></tr>
+<tr><td><code>IDR</code></td><td>Indonesian rupiah</td><td>Indonesia</td><td class="num">18429.1759</td></tr>
+<tr><td><code>ILS</code></td><td>Israeli new shekel</td><td>Israel</td><td class="num">3.3331</td></tr>
+<tr><td><code>INR</code></td><td>Indian rupee</td><td>India</td><td class="num">92.3122</td></tr>
+<tr><td><code>ISK</code></td><td>Icelandic krona</td><td>Iceland</td><td class="num">127.3921</td></tr>
+<tr><td><code>JPY</code></td><td>Japanese yen</td><td>Japan</td><td class="num">161.5131</td></tr>
+<tr><td><code>KES</code></td><td>Kenyan shilling</td><td>Kenya</td><td class="num">130.3594</td></tr>
+<tr><td><code>KRW</code></td><td>South Korean won</td><td>South Korea</td><td class="num">1345.1601</td></tr>
+<tr><td><code>KWD</code></td><td>Kuwaiti dinar</td><td>Kuwait</td><td class="num">0.3106</td></tr>
+<tr><td><code>MAD</code></td><td>Moroccan dirham</td><td>Morocco</td><td class="num">10.3210</td></tr>
+<tr><td><code>MXN</code></td><td>Mexican peso</td><td>Mexico</td><td class="num">19.9855</td></tr>
+<tr><td><code>MYR</code></td><td>Malaysian ringgit</td><td>Malaysia</td><td class="num">4.1818</td></tr>
+<tr><td><code>NGN</code></td><td>Nigerian naira</td><td>Nigeria</td><td class="num">1381.7563</td></tr>
+<tr><td><code>NOK</code></td><td>Norwegian krone</td><td>Norway</td><td class="num">10.0149</td></tr>
+<tr><td><code>NZD</code></td><td>New Zealand dollar</td><td>New Zealand</td><td class="num">1.8693</td></tr>
+<tr><td><code>PEN</code></td><td>Peruvian sol</td><td>Peru</td><td class="num">3.4698</td></tr>
+<tr><td><code>PHP</code></td><td>Philippine peso</td><td>Philippines</td><td class="num">64.1581</td></tr>
+<tr><td><code>PKR</code></td><td>Pakistani rupee</td><td>Pakistan</td><td class="num">276.5334</td></tr>
+<tr><td><code>PLN</code></td><td>Polish zloty</td><td>Poland</td><td class="num">4.1491</td></tr>
+<tr><td><code>QAR</code></td><td>Qatari riyal</td><td>Qatar</td><td class="num">3.6393</td></tr>
+<tr><td><code>RON</code></td><td>Romanian leu</td><td>Romania</td><td class="num">4.9942</td></tr>
+<tr><td><code>SAR</code></td><td>Saudi riyal</td><td>Saudi Arabia</td><td class="num">3.7521</td></tr>
+<tr><td><code>SEK</code></td><td>Swedish krona</td><td>Sweden</td><td class="num">10.5502</td></tr>
+<tr><td><code>SGD</code></td><td>Singapore dollar</td><td>Singapore</td><td class="num">1.3022</td></tr>
+<tr><td><code>THB</code></td><td>Thai baht</td><td>Thailand</td><td class="num">34.1580</td></tr>
+<tr><td><code>TRY</code></td><td>Turkish lira</td><td>Turkey</td><td class="num">51.3581</td></tr>
+<tr><td><code>TWD</code></td><td>New Taiwan dollar</td><td>Taiwan</td><td class="num">33.1146</td></tr>
+<tr><td><code>UAH</code></td><td>Ukrainian hryvnia</td><td>Ukraine</td><td class="num">45.2450</td></tr>
+<tr><td><code>USD</code></td><td>US dollar</td><td>United States</td><td class="num">1.0000</td></tr>
+<tr><td><code>VND</code></td><td>Vietnamese dong</td><td>Vietnam</td><td class="num">26033.1614</td></tr>
+<tr><td><code>ZAR</code></td><td>South African rand</td><td>South Africa</td><td class="num">17.7119</td></tr>
+</tbody>
+</table>
+
+<h2>Things that trip people up</h2>
+<ul>
+<li><strong>Minor units differ.</strong> Most currencies have 2 decimals, but <code>JPY</code> and <code>KRW</code> have 0 and <code>KWD</code>, <code>BHD</code> and <code>OMR</code> have 3. Store amounts as integers in the minor unit, or as decimals, never as binary floats.</li>
+<li><strong>Codes change.</strong> Venezuela went <code>VEB</code> → <code>VEF</code> → <code>VES</code>; Croatia dropped <code>HRK</code> for <code>EUR</code> in 2023. Validate against a current list rather than a hard-coded one.</li>
+<li><strong>Cross rates.</strong> If you only have rates against USD, the EUR→GBP rate is <code>rate(GBP) / rate(EUR)</code>. An API that accepts any base saves you the division and the rounding drift.</li>
+<li><strong>Crypto tickers are not ISO codes.</strong> <code>BTC</code> and <code>ETH</code> are widely used but not part of ISO 4217; keep them in a separate namespace if your schema validates codes.</li>
+</ul>
+
+<h2>Looking up live rates with curl</h2>
+<p>Get a free key at <a href="https://unirateapi.com">unirateapi.com</a>, then:</p>
+<pre><code># all rates against EUR
+curl -H 'Accept: application/json' \
+  "https://api.unirateapi.com/api/rates?from=EUR&amp;api_key=$UNIRATE_API_KEY"
+
+# one pair
+curl -H 'Accept: application/json' \
+  "https://api.unirateapi.com/api/rates?from=GBP&amp;to=JPY&amp;api_key=$UNIRATE_API_KEY"
+
+# convert an amount
+curl -H 'Accept: application/json' \
+  "https://api.unirateapi.com/api/convert?from=USD&amp;to=INR&amp;amount=250&amp;api_key=$UNIRATE_API_KEY"
+
+# list every supported code (fiat + crypto)
+curl -H 'Accept: application/json' \
+  "https://api.unirateapi.com/api/currencies?api_key=$UNIRATE_API_KEY"</code></pre>
+<p>Rates come back as JSON numbers. Send the <code>Accept: application/json</code> header: without it the currencies endpoint can answer with an HTML page. Full endpoint reference: <a href="https://unirateapi.com/apidocs/">UniRate API docs</a>.</p>
+
+<h2>Same thing in a few lines of Python (stdlib only)</h2>
+<pre><code>import json, os, urllib.request
+
+url = ("https://api.unirateapi.com/api/convert?from=USD&amp;to=EUR&amp;amount=100"
+       "&amp;api_key=" + os.environ["UNIRATE_API_KEY"])
+req = urllib.request.Request(url, headers={"Accept": "application/json",
+                                           "User-Agent": "currency-example/1.0"})
+with urllib.request.urlopen(req, timeout=10) as r:
+    print(json.load(r))</code></pre>
+<p>Client libraries for Python, JavaScript, Go, Rust, Java, Ruby, PHP and more are listed on <a href="https://unirate-api.github.io/">the UniRate SDK index</a>.</p>
+
+<footer>Maintained by the <a href="https://unirateapi.com">UniRate API</a> team. Source: <a href="https://codeberg.org/unirateapi/pages">codeberg.org/unirateapi/pages</a>. Rate snapshot taken 2026-12-19; check the API for current values.</footer>
+</body>
+</html>
